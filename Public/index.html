@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roblox Connections</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <h1>Roblox Connections</h1>
+
+  <section id="unlock" class="card">
+    <h2>Unlock settings</h2>
+    <p class="hint">Enter the admin token from your server's <code>APP_ADMIN_TOKEN</code>. It is kept in memory only.</p>
+    <div class="row"><input id="token" type="password" autocomplete="off" aria-label="Admin token"><button id="unlockBtn">Unlock</button></div>
+    <p id="unlockMsg" class="msg" role="alert"></p>
+  </section>
+
+  <div id="app" hidden>
+    <div id="storageBanner" class="banner" hidden></div>
+
+    <section class="card">
+      <h2>Open Cloud API key</h2>
+      <p class="hint">For server-to-server access to your experiences: data stores, messaging, place info. No Roblox login needed. The key is encrypted on the server and never sent back to this page.</p>
+      <p>Status: <strong id="keyStatus">…</strong></p>
+      <details id="tutorial" class="tutorial">
+        <summary>I don't have an API key: show me how</summary>
+        <video id="tutVideo" controls playsinline preload="none" src="tutvideo.mp4">Your browser can't play this video. <a href="tutvideo.mp4">Download it</a>.</video>
+        <ol>
+          <li>Open the <a href="https://create.roblox.com/dashboard/credentials" target="_blank" rel="noopener">Creator Dashboard, API Keys</a> page.</li>
+          <li>Tap <strong>Create API Key</strong> and give it a name you'll recognize.</li>
+          <li>Under Access Permissions, add the systems you need and pick the experience. The table below lists the scopes each feature needs.</li>
+          <li>Save, copy the key right away (Roblox shows it once), and paste it here.</li>
+        </ol>
+      </details>
+      <label for="apiKey">Paste a key to save or replace</label>
+      <div class="row"><input id="apiKey" type="password" autocomplete="off" spellcheck="false"><button id="saveKey">Save key</button></div>
+      <label for="testUniverse">Universe ID for the test (optional)</label>
+      <div class="row"><input id="testUniverse" inputmode="numeric"><button id="testBtn" class="primary">Test connection</button></div>
+      <ol id="testSteps" class="steps"></ol>
+      <p id="keyMsg" class="msg" role="status"></p>
+      <button id="removeKey" class="danger">Remove key from this app</button>
+      <p class="hint">Removing only deletes the app's copy. To revoke the key at Roblox, delete or regenerate it in the <a href="https://create.roblox.com/dashboard/credentials" target="_blank" rel="noopener">Creator Dashboard</a>.</p>
+
+      <h3>Permissions each feature needs</h3>
+      <div class="scroll"><table id="perms"><thead><tr><th>Feature</th><th>Scopes on the key</th></tr></thead><tbody></tbody></table></div>
+      <h3>Not available through an API key</h3>
+      <ul id="unavail"></ul>
+    </section>
+
+    <section class="card">
+      <h2>Try it</h2>
+      <label for="uid">Universe ID</label><input id="uid" inputmode="numeric">
+      <label for="pid">Place ID (for place info)</label><input id="pid" inputmode="numeric">
+      <div class="row wrap">
+        <button data-act="universe">Experience info</button>
+        <button data-act="place">Place info</button>
+        <button data-act="stores">List data stores</button>
+      </div>
+      <label for="ds">Data store name</label>
+      <div class="row wrap"><input id="ds"><button data-act="entries">List entries</button></div>
+      <label for="entry">Entry key</label>
+      <div class="row wrap"><input id="entry"><button data-act="read">Read entry</button></div>
+      <label for="topic">Message topic</label><input id="topic" maxlength="80">
+      <label for="msg">Message (max 1 KB)</label><input id="msg">
+      <div class="row"><button data-act="publish">Publish message</button></div>
+      <pre id="out" aria-live="polite"></pre>
+    </section>
+
+    <section class="card">
+      <h2>Roblox account authorization (OAuth)</h2>
+      <p class="hint">Optional and separate from the API key. Use it only for features that must act as one person's Roblox account. Nothing in this app requires it yet, and an API key can never stand in for it.</p>
+      <p>Status: <strong id="oauthStatus">…</strong></p>
+      <div class="row wrap"><button id="oauthConnect">Authorize with Roblox</button><button id="oauthRemove" class="danger">Disconnect</button></div>
+      <p id="oauthMsg" class="msg" role="status"></p>
+    </section>
+  </div>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
