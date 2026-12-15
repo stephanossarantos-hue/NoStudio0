@@ -1,0 +1,9 @@
+{
+  "name": "roblox-connect",
+  "version": "1.0.0",
+  "description": "Roblox Open Cloud API key + optional OAuth connections, backend-only secret handling",
+  "main": "server.js",
+  "scripts": { "start": "node server.js", "keygen": "node -e \"console.log(require('crypto').randomBytes(32).toString('base64'))\"" },
+  "engines": { "node": ">=18" },
+  "dependencies": { "express": "^4.19.2" }
+}
